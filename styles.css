@@ -17,6 +17,8 @@ html {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
+
   margin: 0;
 
   display: flex;
@@ -37,14 +39,6 @@ body {
 h1,
 p {
   color: #000000;
-  text-align: center;
-}
-
-h1 {
-  text-align: center;
-}
-
-p {
   text-align: center;
 }
 
@@ -70,6 +64,13 @@ th {
 
 tr {
   background-color: #00ffcc;
+}
+
+/* Optional wrapper for wide tables */
+
+.table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 
@@ -156,6 +157,8 @@ tr {
   overflow-y: hidden;
   white-space: nowrap;
 
+  overscroll-behavior-x: contain;
+
   background-color: rgba(0, 0, 0, 0.25);
 }
 
@@ -205,6 +208,8 @@ tr {
   padding: 20px;
 
   border-radius: 5px;
+
+  overflow-wrap: anywhere;
 
   background-color: rgba(255, 255, 255, 0.7);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
@@ -269,19 +274,59 @@ tr {
     justify-content: center;
   }
 
+  /* Touch-friendly navigation */
+
+  .navlinks a {
+    min-height: 48px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+}
+
+
+/* ---------- Small Screens ---------- */
+
+@media (max-width: 480px) {
+
+  body {
+    background-attachment: scroll;
+  }
+
+  .content {
+    padding: 20px 12px;
+  }
+
+  .contentbox {
+    padding: 16px;
+  }
+
+  .brandbox img {
+    width: 56px;
+  }
+
+  .brandbox p {
+    font-size: 1.7rem;
+  }
+
+  .footer {
+    padding: 20px 12px;
+  }
+
 }
 
 
 /* ---------- Accessibility ---------- */
-
-/* Keyboard navigation */
 
 .navlinks a:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: -4px;
 }
 
-/* Respect reduced-motion preferences */
+
+/* ---------- Reduced Motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
 

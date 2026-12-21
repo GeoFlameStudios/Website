@@ -72,11 +72,7 @@ tr {
   flex-wrap: wrap;
   width: 100%;
   min-height: auto;
-  padding:
-    env(safe-area-inset-top, 0px)
-    calc(5px + env(safe-area-inset-right, 0px))
-    0
-    calc(5px + env(safe-area-inset-left, 0px));
+  padding: 0 5px;
   background: var(--gf-blue);
   border: 2px solid rgba(0, 0, 0, 0.25);
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
@@ -142,7 +138,7 @@ tr {
     background-color 0.3s ease,
     color 0.3s ease;
 }
-/* Hover only on devices that support it */
+/* ---------- Navigation Hover ---------- */
 @media (hover: hover) {
   .navlinks a:hover {
     background-color: var(--gf-nav-hover);
@@ -154,11 +150,7 @@ tr {
 .content {
   flex: 1 0 auto;
   min-width: 0;
-  padding:
-    50px
-    calc(50px + env(safe-area-inset-right, 0px))
-    50px
-    calc(50px + env(safe-area-inset-left, 0px));
+  padding: 50px;
   background-color: rgba(255, 255, 255, 0.7);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
@@ -175,11 +167,7 @@ tr {
 /* ---------- Footer ---------- */
 .footer {
   flex-shrink: 0;
-  padding:
-    25px
-    calc(40px + env(safe-area-inset-right, 0px))
-    calc(25px + env(safe-area-inset-bottom, 0px))
-    calc(40px + env(safe-area-inset-left, 0px));
+  padding: 25px 40px;
   background: var(--gf-blue);
   border: 2px solid rgba(0, 0, 0, 0.25);
   box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
@@ -207,22 +195,14 @@ tr {
     font-size: 2rem;
   }
   .content {
-    padding:
-      30px
-      calc(20px + env(safe-area-inset-right, 0px))
-      30px
-      calc(20px + env(safe-area-inset-left, 0px));
+    padding: 30px 20px;
   }
   .contentbox {
     width: 100%;
     max-width: 100%;
   }
   .footer {
-    padding:
-      25px
-      calc(20px + env(safe-area-inset-right, 0px))
-      calc(25px + env(safe-area-inset-bottom, 0px))
-      calc(20px + env(safe-area-inset-left, 0px));
+    padding: 25px 20px;
   }
   .footer-content {
     justify-content: center;
@@ -240,11 +220,7 @@ tr {
     background-attachment: scroll;
   }
   .content {
-    padding:
-      20px
-      calc(12px + env(safe-area-inset-right, 0px))
-      20px
-      calc(12px + env(safe-area-inset-left, 0px));
+    padding: 20px 12px;
   }
   .contentbox {
     padding: 16px;
@@ -256,11 +232,7 @@ tr {
     font-size: 1.7rem;
   }
   .footer {
-    padding:
-      20px
-      calc(12px + env(safe-area-inset-right, 0px))
-      calc(20px + env(safe-area-inset-bottom, 0px))
-      calc(12px + env(safe-area-inset-left, 0px));
+    padding: 20px 12px;
   }
 }
 /* ---------- Accessibility ---------- */

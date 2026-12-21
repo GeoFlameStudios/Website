@@ -1,19 +1,71 @@
-.clearfix::after {
-  content: "";
-  clear: both;
-  display: table;
+
+/* ==========================================
+   GeoFlame Studios
+   Main Stylesheet
+   ========================================== */
+
+
+/* ---------- Global ---------- */
+
+* {
+  box-sizing: border-box;
 }
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  background-color: #ffffff;
+  background-image: url('/images/Background.png');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+
+/* ---------- Typography ---------- */
+
+h1,
+p {
+  color: #000000;
+  text-align: center;
+}
+
+h1 {
+  text-align: center;
+}
+
+p {
+  text-align: center;
+}
+
+div {
+  text-align: center;
+}
+
+
+/* ---------- Tables ---------- */
 
 table {
-  font-family: arial, sans-serif;
-  border-collapse: collapse;
   width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
 }
 
-td, th {
+td,
+th {
   border: 1px solid #00725b;
-  text-align: center;
   padding: 8px;
+  text-align: center;
 }
 
 tr {
@@ -21,71 +73,59 @@ tr {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-h1 {text-align: center;}
-p {text-align: center;}
-div {text-align: center;}
+/* ---------- Header ---------- */
 
 .header {
   position: sticky;
   top: 0;
   z-index: 1000;
 
-  overflow: visible;
-  background: #0096e6;
-  text-align: center;
-
-  min-height: auto; /*80px*/
-  border: 2px solid rgba(0, 0, 0, 0.25);
-  padding: 0px 5px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
 
   width: 100%;
-  box-sizing: border-box;
+  min-height: auto;
+  padding: 0 5px;
 
+  background: #0096e6;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+
+  text-align: center;
 }
 
 
+/* ---------- Branding ---------- */
 
 .brandbox {
-  background-color: rgba(0, 0, 0, 0);
-  padding: 5px;
   display: flex;
+  flex: 0 0 auto;
   flex-direction: row;
   align-items: center;
-  white-space: nowrap;
-  position: relative;
+
   max-width: max-content;
-  
-  flex: 0 0 auto;
+  padding: 5px;
+
+  background-color: transparent;
+  white-space: nowrap;
 }
 
-
-
 .brandbox img {
+  display: block;
+
   width: 64px;
   height: auto;
+  aspect-ratio: 1;
+
   margin-right: 10px;
   padding: 5px;
-  aspect-ratio: 1;
+
   object-fit: scale-down;
-  transition: transform 0.2s ease;
-  
   image-rendering: pixelated;
 
+  transition: transform 0.2s ease;
 }
 
 .brandbox img:hover {
@@ -93,94 +133,96 @@ div {text-align: center;}
 }
 
 .brandbox p {
-  float: right;
-  text-align: left;
+  margin: 0;
   padding-left: 5px;
-  font-weight: bold;
+
   font-size: 2.5rem;
+  font-weight: bold;
+  text-align: left;
 }
 
+
+/* ---------- Navigation ---------- */
+
 .navlinks {
-  overflow: auto;
-  white-space: nowrap;
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+
+  min-width: 0;
+
   overflow-x: auto;
   overflow-y: hidden;
-  background-color: rgba(0, 0, 0, 0.25); /*015f87, 5500ff, 0044ff, 2200ff*/
-  display: flex;
-  align-items: left;
-  /*border-radius: 5px;*/
+  white-space: nowrap;
 
-  flex-wrap: nowrap;
-  flex: 0 1 auto;
-  min-width: 0;
+  background-color: rgba(0, 0, 0, 0.25);
 }
 
 .navlinks a {
-  transition: transform 0.15s ease, background-color 0.3s ease, color 0.3s ease;
   display: inline-block;
-  transform-origin: center;
+  flex: 0 0 auto;
+
+  padding: 15px;
+
   color: #ffffff;
+  font-size: 15px;
   font-weight: bold;
   text-align: center;
-  padding: 15px 15px;
   text-decoration: none;
-  font-size: 15px;
 
-  flex-shrink: 0;
-  flex: 0 0 auto;
+  transform-origin: center;
+
+  transition:
+    transform 0.15s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .navlinks a:hover {
-  background-color: #83d8ff; /*3e3e3e*/
-  color: #004c73; /*00b3ff*/
+  background-color: #83d8ff;
+  color: #004c73;
   transform: scale(0.95);
 }
 
+
+/* ---------- Main Content ---------- */
+
 .content {
-  flex: 1;
+  flex: 1 0 auto;
+
   padding: 50px;
-  background-color: rgba(255,255,255,0.7);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+
+  background-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .contentbox {
-  flex: 1;
-  border-radius: 5px;
-  justify-content: center;
-  align-items: center;
-  width: 50%;
-  padding: 20px;
+  width: calc(50% + 40px);
+  max-width: calc(100% - 40px);
+
   margin: auto;
-  background-color: rgba(255,255,255,0.7);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-}
+  padding: 20px;
 
-body {
-  background-image: url('images/Background.png');
-  background-repeat: no-repeat;
-  background-attachment: fixed;  
-  background-size: cover;
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: rgb(255, 255, 255);
-}
+  border-radius: 5px;
 
-/* Make sure footer sticks to bottom if content is short */
-html, body {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+  background-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 
+/* ---------- Footer ---------- */
 
-/* 🔥 Footer Styles 🔥 */
 .footer {
-  background: #0096e6;
-  text-align: center;
+  flex-shrink: 0;
+
   padding: 25px 40px;
+
+  background: #0096e6;
   border: 2px solid rgba(0, 0, 0, 0.25);
-  box-shadow: 0 -4px 10px rgba(0,0,0,0.3);
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+
+  text-align: center;
 }
 
 .footer-content {
@@ -188,20 +230,68 @@ html, body {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  text-align: left;
+
   gap: 20px;
+
+  text-align: left;
 }
 
 .footer-left h2 {
   margin: 0;
+
   font-size: 20px;
   font-weight: bold;
 }
 
 
-h1 {
-  color: rgb(0, 0, 0);
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+
+  .brandbox p {
+    font-size: 2rem;
+  }
+
+  .content {
+    padding: 30px 20px;
+  }
+
+  .contentbox {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .footer {
+    padding: 25px 20px;
+  }
+
+  .footer-content {
+    justify-content: center;
+  }
+
 }
-p {
-  color: rgb(0, 0, 0);
+
+
+/* ---------- Accessibility ---------- */
+
+/* Keyboard navigation */
+
+.navlinks a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
 }

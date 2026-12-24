@@ -16,6 +16,7 @@
 }
 html {
   min-height: 100%;
+  scroll-behavior: smooth;
 }
 body {
   min-height: 100vh;
@@ -37,10 +38,6 @@ img {
 h1,
 p {
   color: var(--gf-black);
-  text-align: center;
-}
-div {
-  text-align: center;
 }
 /* ---------- Tables ---------- */
 table {
@@ -150,19 +147,41 @@ tr {
 .content {
   flex: 1 0 auto;
   min-width: 0;
-  padding: 50px;
+  padding: 40px 30px;
   background-color: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
+
 .contentbox {
-  width: calc(50% + 40px);
-  max-width: calc(100% - 40px);
-  margin: auto;
-  padding: 20px;
-  border-radius: 5px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 24px;
+  padding: 16px 20px;
   overflow-wrap: anywhere;
-  background-color: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.contentbox:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Content Typography ---------- */
+.contentbox h1,
+.contentbox h2,
+.contentbox h3 {
+  margin: 0 0 12px;
+  color: var(--gf-black);
+  line-height: 1.25;
+}
+
+.contentbox p {
+  margin: 8px 0;
+  color: var(--gf-black);
+  line-height: 1.5;
+}
+
+.contentbox p:last-child {
+  margin-bottom: 0;
 }
 /* ---------- Footer ---------- */
 .footer {
@@ -194,19 +213,23 @@ tr {
   .brandbox p {
     font-size: 2rem;
   }
+
   .content {
-    padding: 30px 20px;
+    padding: 25px 20px;
   }
+
   .contentbox {
-    width: 100%;
-    max-width: 100%;
+    padding: 16px 20px;
   }
+
   .footer {
     padding: 25px 20px;
   }
+
   .footer-content {
     justify-content: center;
   }
+
   .navlinks a {
     min-height: 48px;
     display: inline-flex;
@@ -214,33 +237,48 @@ tr {
     justify-content: center;
   }
 }
-/* ---------- Small Screens ---------- */
+
 @media (max-width: 480px) {
   body {
     background-attachment: scroll;
   }
+
   .content {
-    padding: 20px 12px;
+    padding: 16px 10px;
   }
+
   .contentbox {
     padding: 16px;
+    margin-bottom: 18px;
   }
+
+  .contentbox:last-child {
+    margin-bottom: 0;
+  }
+
   .brandbox img {
     width: 56px;
   }
+
   .brandbox p {
     font-size: 1.7rem;
   }
+
   .footer {
     padding: 20px 12px;
   }
 }
 /* ---------- Accessibility ---------- */
-/* General links */
-a:focus-visible {
-  outline: 2px solid var(--gf-nav-text-hover);
+/* General links and interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--gf-nav-text-hover);
   outline-offset: 3px;
 }
+
 /* Navigation focus indicator */
 .navlinks a:focus-visible {
   outline: none;

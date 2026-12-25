@@ -2,6 +2,7 @@
    GeoFlame Studios
    Main Stylesheet
    ========================================== */
+
 /* ---------- Theme ---------- */
 :root {
   --gf-blue: #0096e6;
@@ -10,15 +11,23 @@
   --gf-white: #ffffff;
   --gf-black: #000000;
 }
+
 /* ---------- Global ---------- */
 * {
   box-sizing: border-box;
 }
+
 html {
+  width: 100%;
+  min-width: 0;
   min-height: 100%;
   scroll-behavior: smooth;
 }
+
 body {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0;
@@ -31,33 +40,57 @@ body {
   background-attachment: fixed;
   background-size: cover;
 }
+
 img {
   max-width: 100%;
+  height: auto;
 }
+
 /* ---------- Typography ---------- */
 h1,
 p {
   color: var(--gf-black);
 }
+
+h1,
+h2,
+h3,
+p,
+a,
+span,
+li {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
 /* ---------- Tables ---------- */
+.table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
   font-family: Arial, sans-serif;
 }
+
 td,
 th {
   border: 1px solid #00725b;
   padding: 8px;
   text-align: center;
 }
+
 tr {
   background-color: #00ffcc;
 }
-.table-wrapper {
-  max-width: 100%;
-  overflow-x: auto;
-}
+
 /* ---------- Header ---------- */
 .header {
   position: sticky;
@@ -68,6 +101,7 @@ tr {
   align-items: center;
   flex-wrap: wrap;
   width: 100%;
+  min-width: 0;
   min-height: auto;
   padding: 0 5px;
   background: var(--gf-blue);
@@ -75,38 +109,52 @@ tr {
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
   text-align: center;
 }
+
 /* ---------- Branding ---------- */
 .brandbox {
   display: flex;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   flex-direction: row;
   align-items: center;
-  max-width: max-content;
+  min-width: 0;
+  max-width: 100%;
   padding: 5px;
-  background-color: transparent;
-  white-space: nowrap;
 }
+
 .brandbox img {
   display: block;
+  flex: 0 1 64px;
   width: 64px;
+  min-width: 0;
+  max-width: 100%;
   height: auto;
   aspect-ratio: 1;
-  margin-right: 10px;
+  margin-right: 5px;
   padding: 5px;
   object-fit: scale-down;
   image-rendering: pixelated;
   transition: transform 0.2s ease;
 }
+
 .brandbox img:hover {
   transform: scale(1.1);
 }
+
 .brandbox p {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   padding-left: 5px;
-  font-size: 2.5rem;
+
+  font-size: 2rem;
   font-weight: bold;
   text-align: left;
+
+  white-space: nowrap;
+  text-fit: shrink;
 }
+
 /* ---------- Navigation ---------- */
 .navlinks {
   display: flex;
@@ -114,15 +162,20 @@ tr {
   flex-wrap: nowrap;
   align-items: center;
   min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   white-space: nowrap;
   overscroll-behavior-x: contain;
   background-color: rgba(0, 0, 0, 0.25);
 }
+
 .navlinks a {
-  display: inline-block;
+  display: inline-flex;
   flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
   padding: 15px;
   color: var(--gf-white);
   font-size: 15px;
@@ -135,6 +188,7 @@ tr {
     background-color 0.3s ease,
     color 0.3s ease;
 }
+
 /* ---------- Navigation Hover ---------- */
 @media (hover: hover) {
   .navlinks a:hover {
@@ -143,19 +197,27 @@ tr {
     transform: scale(0.95);
   }
 }
+
 /* ---------- Main Content ---------- */
 .content {
-  flex: 1 0 auto;
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
-  padding: 40px 30px;
+  max-width: 100%;
+  padding: clamp(2px, 4vw, 40px) clamp(2px, 3vw, 30px);
   background-color: rgba(255, 255, 255, 0.7);
 }
 
+/* ---------- Content Box ---------- */
 .contentbox {
+  display: block;
+  flex: none;
   width: 100%;
-  max-width: 1000px;
+  min-width: 0;
+  max-width: 100%;
   margin: 0 auto 24px;
-  padding: 16px 20px;
+  padding: clamp(2px, 2vw, 16px);
   overflow-wrap: anywhere;
   background-color: rgba(255, 255, 255, 0.85);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
@@ -169,12 +231,20 @@ tr {
 .contentbox h1,
 .contentbox h2,
 .contentbox h3 {
+  min-width: 0;
+  max-width: 100%;
   margin: 0 0 12px;
   color: var(--gf-black);
   line-height: 1.25;
 }
 
+.contentbox h1 {
+  font-size: clamp(1rem, 5vw, 2rem);
+}
+
 .contentbox p {
+  min-width: 0;
+  max-width: 100%;
   margin: 8px 0;
   color: var(--gf-black);
   line-height: 1.5;
@@ -183,57 +253,54 @@ tr {
 .contentbox p:last-child {
   margin-bottom: 0;
 }
+
 /* ---------- Footer ---------- */
 .footer {
   flex-shrink: 0;
-  padding: 25px 40px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(2px, 3vw, 25px) clamp(2px, 4vw, 40px);
   background: var(--gf-blue);
   border: 2px solid rgba(0, 0, 0, 0.25);
   box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
   text-align: center;
 }
+
 .footer-content {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  min-width: 0;
+  max-width: 100%;
+  gap: clamp(2px, 2vw, 20px);
   text-align: left;
 }
+
 .footer-content > * {
   min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
+
 .footer-left h2 {
   margin: 0;
-  font-size: 20px;
+  font-size: clamp(10px, 20px, 20px);
   font-weight: bold;
 }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
   .brandbox p {
     font-size: 2rem;
   }
 
-  .content {
-    padding: 25px 20px;
-  }
-
-  .contentbox {
-    padding: 16px 20px;
-  }
-
-  .footer {
-    padding: 25px 20px;
+  .navlinks a {
+    min-height: 48px;
   }
 
   .footer-content {
-    justify-content: center;
-  }
-
-  .navlinks a {
-    min-height: 48px;
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
   }
 }
@@ -241,19 +308,6 @@ tr {
 @media (max-width: 480px) {
   body {
     background-attachment: scroll;
-  }
-
-  .content {
-    padding: 16px 10px;
-  }
-
-  .contentbox {
-    padding: 16px;
-    margin-bottom: 18px;
-  }
-
-  .contentbox:last-child {
-    margin-bottom: 0;
   }
 
   .brandbox img {
@@ -264,12 +318,71 @@ tr {
     font-size: 1.7rem;
   }
 
-  .footer {
-    padding: 20px 12px;
+  .contentbox {
+    margin-bottom: 18px;
+  }
+
+  .contentbox:last-child {
+    margin-bottom: 0;
   }
 }
+
+/* ---------- Extreme Narrow Viewports ---------- */
+@media (max-width: 150px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1px;
+  }
+
+  .brandbox {
+    flex-direction: column;
+    justify-content: center;
+    padding: 1px;
+  }
+
+  .brandbox img {
+    width: 24px;
+    margin: 0;
+  }
+
+  .brandbox p {
+    padding: 0;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .navlinks {
+    width: 100%;
+  }
+
+  .navlinks a {
+    min-height: 0;
+    padding: 4px;
+    font-size: 10px;
+  }
+
+  .content {
+    padding: 2px;
+  }
+
+  .contentbox {
+    padding: 2px;
+    margin-bottom: 8px;
+  }
+
+  .footer {
+    padding: 4px 2px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+}
+
 /* ---------- Accessibility ---------- */
-/* General links and interactive elements */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -284,6 +397,7 @@ select:focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 2px var(--gf-white);
 }
+
 /* ---------- Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
